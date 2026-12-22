@@ -1,0 +1,18 @@
+name: Sync Upstream
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aormsby/Fork-Sync-With-Upstream-action@v3.4
+        with:
+          upstream_sync_repo: izzy2lost/NEON-SATURN
+          upstream_sync_branch: android-port-wip
+          target_sync_branch: android-port-wip
+          target_repo_token: ${{ secrets.GITHUB_TOKEN }}
+          
